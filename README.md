@@ -100,6 +100,23 @@ scripts/cleanup-question.sh all
 - Trạng thái nội bộ được lưu ở `/root/.cka-sima/`.
 - Đề bài, lời giải và tiêu chí chấm được dựng lại từ đề Simulator B. Đây là tài liệu luyện tập, không phải đề thi thật.
 
+## Làm như một bài thi (lệnh `cka`)
+
+`scripts/cka` cho phép làm lần lượt từng câu: mỗi lần chuyển câu, câu cũ được dọn sạch rồi câu mới mới được dựng
+(tutorial trên iximiuz Labs dùng lệnh này).
+
+```bash
+ln -sf "$PWD/scripts/cka" /usr/local/bin/cka
+cka goto 1         # dựng câu 1
+cka check 1        # chấm câu 1
+cka next           # dọn câu hiện tại, dựng câu tiếp theo
+cka goto 5         # nhảy tới câu bất kỳ (dọn câu hiện tại trước)
+cka status         # câu đang dựng + các câu đã PASS
+cka solution 5     # xem lời giải
+```
+
+Tutorial cho iximiuz Labs (playground `k8s-omni`: `cplane-01`, `node-01`, `node-02`) nằm trong thư mục [`iximiuz/`](iximiuz/).
+
 ## Self-test (kiểm tra cả bộ đề)
 
 `tests/run-selftest.sh` chạy cho từng câu: setup → lời giải mẫu (`tests/auto-solve.sh`) → validate,

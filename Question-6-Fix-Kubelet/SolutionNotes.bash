@@ -2,6 +2,7 @@ kubectl get node                     # controlplane NotReady (after ~40s)
 ps aux | grep kubelet                # not running
 systemctl status kubelet             # status=203/EXEC
 journalctl -u kubelet --no-pager | tail
+systemctl cat kubelet | grep -E "^# /|ExecStart"   # which file sets ExecStart
 cat /usr/lib/systemd/system/kubelet.service.d/10-kubeadm.conf | grep ExecStart
 /usr/local/bin/kubelet               # No such file or directory
 whereis kubelet                      # /usr/bin/kubelet

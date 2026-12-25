@@ -32,7 +32,7 @@ DROPIN=$(cat /root/.cka-sima/q6-dropin 2>/dev/null || systemctl show kubelet -p 
 export CP DROPIN
 check "kubelet service is active" systemctl is-active --quiet kubelet
 check "ExecStart uses the real kubelet binary ($(command -v kubelet))" \
-  bash -c 'grep -qE "^ExecStart=$(command -v kubelet)\s" "$DROPIN"'
+  bash -c 'grep -qE "^ExecStart=$(command -v kubelet)(\s|$)" "$DROPIN"'
 check "Controlplane node $CP is Ready (waits up to 90s)" \
   kubectl wait node "$CP" --for=condition=Ready --timeout=90s
 check "Pod success (nginx:1-alpine) exists in default" \

@@ -61,7 +61,7 @@ EOF
 5) echo 'kubectl get pod -A --sort-by=.metadata.creationTimestamp' > /course/5/find_pods.sh
    echo 'kubectl get pod -A --sort-by=.metadata.uid' > /course/5/find_pods_uid.sh ;;
 6) DROPIN=$(cat /root/.cka-sima/q6-dropin)
-   sed -i "s#^ExecStart=/usr/local/bin/kubelet #ExecStart=$(command -v kubelet) #" "$DROPIN"
+   sed -i -E "s#^ExecStart=/usr/local/s?bin/kubelet( |$)#ExecStart=$(command -v kubelet)\1#" "$DROPIN"
    systemctl daemon-reload
    systemctl restart kubelet
    kubectl wait node $CP --for=condition=Ready --timeout=120s
