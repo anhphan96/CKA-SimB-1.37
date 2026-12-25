@@ -40,7 +40,7 @@ check "Pod am-i-ready exists (nginx:1-alpine, label id=cross-server-ready)" \
 check "Service service-am-i-ready has am-i-ready as endpoint" \
   bash -c 'kubectl get endpointslice -l kubernetes.io/service-name=service-am-i-ready -o jsonpath="{.items[*].endpoints[*].addresses[*]}" | grep -qw "$(kubectl get pod am-i-ready -o jsonpath="{.status.podIP}")"'
 check "Pod $P1 is Ready (waits up to 60s)" \
-  kubectl wait pod $P1 --for=condition=Ready --timeout=60s
+  kubectl wait pod $P1 --for=condition=Ready --timeout=$((FAIL ? 3 : 60))s
 
 echo ""
 echo "Results: $PASS/$TOTAL passed, $FAIL failed"

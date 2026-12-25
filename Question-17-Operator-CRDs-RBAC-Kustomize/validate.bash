@@ -45,7 +45,7 @@ check "student4 has spec.name and spec.description" \
 check "Students student1-3 and Class advanced still exist" \
   bash -c 'kubectl -n operator-prod get student student1 student2 student3 && kubectl -n operator-prod get class advanced'
 check "Operator logs are free of Forbidden errors (waits up to 30s)" \
-  timeout 30 bash -c 'until ! kubectl -n operator-prod logs deploy/operator --tail=6 | grep -q Forbidden; do sleep 5; done'
+  timeout --foreground $((FAIL ? 3 : 30)) bash -c 'until ! kubectl -n operator-prod logs deploy/operator --tail=6 | grep -q Forbidden; do sleep 5; done'
 
 echo ""
 echo "Results: $PASS/$TOTAL passed, $FAIL failed"

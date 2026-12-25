@@ -37,7 +37,7 @@ check "/course/10/backup.yaml defines a PVC (50Mi, storageClassName local-backup
 check "/course/10/backup.yaml Job uses persistentVolumeClaim instead of emptyDir" \
   bash -c 'grep -q "persistentVolumeClaim" /course/10/backup.yaml && ! grep -q "emptyDir" /course/10/backup.yaml'
 check "Job backup completed (succeeded=1, waits up to 90s)" \
-  timeout 90 bash -c 'until [[ "$(kubectl -n project-bern get job backup -o jsonpath="{.status.succeeded}")" == "1" ]]; do sleep 3; done'
+  timeout --foreground $((FAIL ? 3 : 90)) bash -c 'until [[ "$(kubectl -n project-bern get job backup -o jsonpath="{.status.succeeded}")" == "1" ]]; do sleep 3; done'
 check "Job backup mounts a PVC" \
   bash -c '[[ -n "$(kubectl -n project-bern get job backup -o jsonpath="{.spec.template.spec.volumes[*].persistentVolumeClaim.claimName}")" ]]'
 check "PVC used by the Job is Bound, 50Mi, StorageClass local-backup" \

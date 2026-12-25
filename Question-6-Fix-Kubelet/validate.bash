@@ -34,11 +34,11 @@ check "kubelet service is active" systemctl is-active --quiet kubelet
 check "ExecStart uses the real kubelet binary ($(command -v kubelet))" \
   bash -c 'grep -qE "^ExecStart=$(command -v kubelet)(\s|$)" "$DROPIN"'
 check "Controlplane node $CP is Ready (waits up to 90s)" \
-  kubectl wait node "$CP" --for=condition=Ready --timeout=90s
+  kubectl wait node "$CP" --for=condition=Ready --timeout=$((FAIL ? 3 : 90))s
 check "Pod success (nginx:1-alpine) exists in default" \
   bash -c '[[ "$(kubectl get pod success -o jsonpath="{.spec.containers[0].image}")" == "nginx:1-alpine" ]]'
 check "Pod success is Running (waits up to 60s)" \
-  kubectl wait pod success --for=condition=Ready --timeout=60s
+  kubectl wait pod success --for=condition=Ready --timeout=$((FAIL ? 3 : 60))s
 
 echo ""
 echo "Results: $PASS/$TOTAL passed, $FAIL failed"

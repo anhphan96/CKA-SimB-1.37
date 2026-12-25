@@ -38,7 +38,7 @@ check "Pod has an emptyDir volume mounted into all 3 containers" \
 check "c1 env MY_NODE_NAME comes from fieldRef spec.nodeName" \
   bash -c '[[ "$(P "{.spec.containers[0].env[?(@.name==\"MY_NODE_NAME\")].valueFrom.fieldRef.fieldPath}")" == "spec.nodeName" ]]'
 check "All containers ready (waits up to 90s)" \
-  kubectl wait pod multi-container-playground --for=condition=Ready --timeout=90s
+  kubectl wait pod multi-container-playground --for=condition=Ready --timeout=$((FAIL ? 3 : 90))s
 check "MY_NODE_NAME inside c1 equals the node name" \
   bash -c '[[ "$(kubectl exec multi-container-playground -c c1 -- printenv MY_NODE_NAME)" == "$(P "{.spec.nodeName}")" ]]'
 check "c2 writes date.log into the shared volume" \
