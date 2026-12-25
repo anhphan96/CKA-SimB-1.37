@@ -9,6 +9,6 @@ sh /course/15/cluster_events.sh | tail -20
 sh /course/15/cluster_events.sh | grep -E 'cilium-envoy|kube-proxy' | tail > /course/15/pod_kill.log
 
 crictl ps | grep -E 'kube-proxy|cilium-envoy'
-crictl rm --force "$(crictl ps --name cilium-envoy -q | head -1)"
+crictl rm --force "$(crictl ps --name cilium-envoy -q | sed -n 1p)"
 crictl ps | grep -E 'kube-proxy|cilium-envoy'          # new container
 sh /course/15/cluster_events.sh | tail -5 > /course/15/container_kill.log

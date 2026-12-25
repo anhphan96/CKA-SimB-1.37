@@ -31,7 +31,7 @@ F=/course/14/cluster-info
 CPN=$(kubectl get nodes -l node-role.kubernetes.io/control-plane --no-headers | wc -l)
 WN=$(kubectl get nodes -l '!node-role.kubernetes.io/control-plane' --no-headers | wc -l)
 CIDR=$(grep -oP '(?<=--service-cluster-ip-range=)\S+' /etc/kubernetes/manifests/kube-apiserver.yaml)
-CONF=$(ls /etc/cni/net.d/ | grep -E '\.conf(list)?$' | sort | head -1)
+CONF=$(ls /etc/cni/net.d/ | grep -E '\.conf(list)?$' | sort | sed -n 1p)
 CNI=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["name"])' "/etc/cni/net.d/$CONF" 2>/dev/null || echo "${CONF%%.*}")
 CP=$(kubectl get nodes -l node-role.kubernetes.io/control-plane -o jsonpath='{.items[0].metadata.name}')
 export F CPN WN CIDR CONF CNI CP

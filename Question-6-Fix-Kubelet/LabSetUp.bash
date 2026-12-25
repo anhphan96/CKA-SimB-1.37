@@ -3,7 +3,7 @@ set -euo pipefail
 [[ $EUID -eq 0 ]] || { echo "Run as root (Killercoda default) on the controlplane node" >&2; exit 1; }
 STATE_DIR=/root/.cka-sima
 mkdir -p "$STATE_DIR"
-DROPIN=$(systemctl show kubelet -p DropInPaths --value | tr ' ' '\n' | grep 10-kubeadm.conf | head -1)
+DROPIN=$(systemctl show kubelet -p DropInPaths --value | tr ' ' '\n' | grep 10-kubeadm.conf | sed -n 1p)
 [[ -n "$DROPIN" && -f "$DROPIN" ]] || { echo "kubelet drop-in 10-kubeadm.conf not found" >&2; exit 1; }
 echo "$DROPIN" > "$STATE_DIR/q6-dropin"
 [[ -f "$STATE_DIR/q6-10-kubeadm.conf" ]] || cp "$DROPIN" "$STATE_DIR/q6-10-kubeadm.conf"

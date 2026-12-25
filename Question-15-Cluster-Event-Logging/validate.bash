@@ -29,7 +29,7 @@ echo "======================================"
 
 read -r DS OLD < /root/.cka-sima/q15-target
 CP=$(kubectl get nodes -l node-role.kubernetes.io/control-plane -o jsonpath='{.items[0].metadata.name}')
-NEW=$(kubectl -n kube-system get pod -o jsonpath='{range .items[*]}{.metadata.name} {.spec.nodeName}{"\n"}{end}' | awk -v ds="$DS" -v n="$CP" '$1 ~ "^"ds"-" && $2==n {print $1}' | head -1)
+NEW=$(kubectl -n kube-system get pod -o jsonpath='{range .items[*]}{.metadata.name} {.spec.nodeName}{"\n"}{end}' | awk -v ds="$DS" -v n="$CP" '$1 ~ "^"ds"-" && $2==n {print $1}' | sed -n 1p)
 export DS OLD NEW
 echo "  (target DaemonSet: $DS, original Pod: $OLD, current Pod: $NEW)"
 check "/course/15/cluster_events.sh lists events of all Namespaces" \
