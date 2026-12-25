@@ -50,10 +50,21 @@ Tên host trong Simulator được đổi thành `controlplane` / `node01` của
 
 ### 1. Đưa repo lên Killercoda
 
+Mở [Killercoda CKA playground](https://killercoda.com/playgrounds/scenario/cka), trong terminal chạy:
+
 ```bash
-git clone https://github.com/<you>/CKA-SimB-1.37.git ~/CKA-SimB-1.37
+git clone https://github.com/anhphan96/CKA-SimB-1.37.git ~/CKA-SimB-1.37
 cd ~/CKA-SimB-1.37
 chmod +x scripts/*.sh */*.bash tests/*.sh
+```
+
+> Mọi lệnh ở các bước sau đều chạy trong thư mục `~/CKA-SimB-1.37`.
+
+Hoặc dùng lệnh một dòng: tự clone vào `~/CKA-SimB-1.37` (nếu chưa có) rồi dựng luôn câu 5:
+
+```bash
+bash <(curl -fsSL https://raw.githubusercontent.com/anhphan96/CKA-SimB-1.37/main/scripts/setup_question.sh) 5
+cd ~/CKA-SimB-1.37
 ```
 
 ### 2. Làm bài

@@ -2,8 +2,7 @@
 # setup_question.sh — one-shot setup of any CKA-SimB-1.37 lab question.
 #
 # Killercoda one-liner (paste into the playground terminal):
-#   CKA_REPO_URL=https://github.com/<you>/CKA-SimB-1.37.git \
-#     bash <(curl -fsSL https://raw.githubusercontent.com/<you>/CKA-SimB-1.37/main/scripts/setup_question.sh) 15
+#   bash <(curl -fsSL https://raw.githubusercontent.com/anhphan96/CKA-SimB-1.37/main/scripts/setup_question.sh) 15
 #
 # From inside a local clone:
 #   ./scripts/setup_question.sh 15
@@ -12,7 +11,7 @@
 #   scripts/validate-question.sh 15   (from ~/CKA-SimB-1.37)
 set -euo pipefail
 
-REPO_URL="${CKA_REPO_URL:-https://github.com/<you>/CKA-SimB-1.37.git}"
+REPO_URL="${CKA_REPO_URL:-https://github.com/anhphan96/CKA-SimB-1.37.git}"
 REPO_DIR="${CKA_PREP_DIR:-$HOME/CKA-SimB-1.37}"
 
 Q="${1:-}"
@@ -45,4 +44,4 @@ fi
 
 cd "$REPO_DIR"
 echo "==> Setting up question: $Q"
-exec scripts/run-question.sh "$Q"
+exec bash scripts/run-question.sh "$Q"
